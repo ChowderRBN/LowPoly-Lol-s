@@ -8,4 +8,7 @@
 //Fantasy Battle Music Free Pack by Tyler Cunningham https://assetstore.unity.com/packages/audio/music/fantasy-battle-music-free-pack-111581
 //Western Audio & Music by John Leonard French https://assetstore.unity.com/packages/audio/sound-fx/western-audio-music-67788
 //Free Game Music Collection by The Indie Devs Nation https://assetstore.unity.com/packages/audio/music/orchestral/free-game-music-collection-177094
-//
+//City-Themed Low-Poly Characters – Free Pack by Ayuo Dev https://assetstore.unity.com/packages/3d/characters/city-themed-low-poly-characters-free-pack-324242
+//Low Poly Christmas add-on by Eclypso by https://assetstore.unity.com/packages/3d/props/low-poly-christmas-add-on-133879
+//3D Characters Zombie City Streets Lowpoly Pack - Lite by CatBorg Studio https://assetstore.unity.com/packages/3d/characters/humanoids/3d-characters-zombie-city-streets-lowpoly-pack-lite-277409
+//Lowpoly Cowboy RIO V1.1 by VertexModeler Team https://assetstore.unity.com/packages/3d/characters/humanoids/lowpoly-cowboy-rio-v1-1-288965

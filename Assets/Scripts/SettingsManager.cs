@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -17,7 +17,7 @@ public class SettingsManager : MonoBehaviour
     public Slider masterVolumeSlider;
     public Slider sfxVolumeSlider;
     public Slider musicVolumeSlider;
-    public AudioManager audioManager; // Reference to your AudioManager
+    public AudioManager audioManager; // Using AudioManager now
 
     [Header("Controls Settings")]
     public Slider sensitivitySlider;
@@ -26,12 +26,27 @@ public class SettingsManager : MonoBehaviour
     private void Start()
     {
         LoadSettings();
-        ShowPanel(mainSettingsPanel);
 
-        // Hook sliders to AudioManager
-        masterVolumeSlider.onValueChanged.AddListener(audioManager.SetMasterVolume);
-        musicVolumeSlider.onValueChanged.AddListener(audioManager.SetMusicVolume);
-        sfxVolumeSlider.onValueChanged.AddListener(audioManager.SetSFXVolume);
+        // Do NOT open settings on start
+        mainSettingsPanel.SetActive(false);
+        graphicsPanel.SetActive(false);
+        audioPanel.SetActive(false);
+        controlsPanel.SetActive(false);
+
+        // Add listeners to apply volume in real-time
+        masterVolumeSlider.onValueChanged.AddListener(UpdateVolumes);
+        musicVolumeSlider.onValueChanged.AddListener(UpdateVolumes);
+        sfxVolumeSlider.onValueChanged.AddListener(UpdateVolumes);
+    }
+
+    private void UpdateVolumes(float _ = 0)
+    {
+        if (audioManager != null)
+        {
+            audioManager.SetMasterVolume(masterVolumeSlider.value);
+            audioManager.SetMusicVolume(musicVolumeSlider.value);
+            audioManager.SetSFXVolume(sfxVolumeSlider.value);
+        }
     }
 
     // Panel Switching
@@ -80,42 +95,42 @@ public class SettingsManager : MonoBehaviour
         // Audio
         float masterVol = PlayerPrefs.GetFloat("MasterVolume", 1f);
         masterVolumeSlider.value = masterVol;
-        audioManager.SetMasterVolume(masterVol);
 
         float sfxVol = PlayerPrefs.GetFloat("SFXVolume", 1f);
         sfxVolumeSlider.value = sfxVol;
-        audioManager.SetSFXVolume(sfxVol);
 
         float musicVol = PlayerPrefs.GetFloat("MusicVolume", 1f);
         musicVolumeSlider.value = musicVol;
-        audioManager.SetMusicVolume(musicVol);
+
+        // Apply volumes with master multiplier
+        if (audioManager != null)
+        {
+            audioManager.SetVolumes(masterVol, musicVol, sfxVol);
+        }
 
         // Controls
         sensitivitySlider.value = PlayerPrefs.GetFloat("Sensitivity", 2f);
         invertYToggle.isOn = PlayerPrefs.GetInt("InvertY", 0) == 1;
     }
 
-    // Apply Graphics Changes
-    private void SetResolution(int resolutionIndex)
-    {
-        Resolution res = Screen.resolutions[resolutionIndex];
-        Screen.SetResolution(res.width, res.height, fullscreenToggle.isOn);
-    }
-
+    // Called when pressing “Back” inside settings
     public void OnBackClicked()
     {
-        // Hide whichever subpanel is currently active
-        if (graphicsPanel.activeSelf) graphicsPanel.SetActive(false);
-        if (audioPanel.activeSelf) audioPanel.SetActive(false);
-        if (controlsPanel.activeSelf) controlsPanel.SetActive(false);
-
-        // Reopen the main settings panel
+        graphicsPanel.SetActive(false);
+        audioPanel.SetActive(false);
+        controlsPanel.SetActive(false);
         mainSettingsPanel.SetActive(true);
+    }
 
-        // Make sure all child buttons/texts are enabled
-        foreach (Transform child in mainSettingsPanel.transform)
-        {
-            child.gameObject.SetActive(true);
-        }
+    // Called to fully close settings and return to main menu
+    public void CloseCompletely(GameObject mainMenuPanel)
+    {
+        mainSettingsPanel.SetActive(false);
+        graphicsPanel.SetActive(false);
+        audioPanel.SetActive(false);
+        controlsPanel.SetActive(false);
+
+        mainMenuPanel.SetActive(true);
+        Debug.Log("Closed settings and returned to Main Menu");
     }
 }
